@@ -1,7 +1,7 @@
 # Base stack: services, healthchecks, app-internal network. Deployed as
 # compose.yaml + compose.<environment>.yaml by ammann-pro/infra-vps (app role).
 # Rules enforced by the deploy gate: NO ports:, NO Traefik labels, NO external
-# networks, NO bind mounts, NO build: here; every service sets cap_drop: [ALL]. Local dev adds those in
+# networks, NO bind mounts, NO build: here. Local dev adds those in
 # compose.override.yaml, which Compose loads automatically and the deploy ignores.
 #
 # Variables come from the deploy-rendered .env (IMAGE_TAG, APP_FQDN, secrets).
