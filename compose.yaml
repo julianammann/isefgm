@@ -1,7 +1,7 @@
 # Base stack: services, healthchecks, app-internal network. Deployed as
 # compose.yaml + compose.<environment>.yaml by ammann-pro/infra-vps (app role).
 # Rules enforced by the deploy gate: NO ports:, NO Traefik labels, NO external
-# networks, NO bind mounts, NO build: here. Local dev adds those in
+# networks, NO bind mounts, NO build: here; every service sets cap_drop: [ALL]. Local dev adds those in
 # compose.override.yaml, which Compose loads automatically and the deploy ignores.
 #
 # Variables come from the deploy-rendered .env (IMAGE_TAG, APP_FQDN, secrets).
@@ -22,13 +22,18 @@ x-backend: &backend
   networks: [app-net]
   security_opt:
     - no-new-privileges:true
+  cap_drop: [ALL]
 
 services:
   db:
     image: docker.io/library/postgres:17-alpine@sha256:266d3c257594e195b309ae9d1805e54c788f1d7b375f56bf6c367aac6c917e7b
     restart: unless-stopped
+    # Runs as the image's postgres user (70:70): as root, the entrypoint needs
+    # CHOWN/SETUID to drop privileges, and cap_drop: [ALL] removes those.
+    user: "70:70"
     security_opt:
       - no-new-privileges:true
+    cap_drop: [ALL]
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-app}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
@@ -93,6 +98,7 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    cap_drop: [ALL]
     environment:
       API_URL: http://isefgm-api:8000
       # Images up to 5 MB plus multipart overhead; adapter-node defaults to 512K.
