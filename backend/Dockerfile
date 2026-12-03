@@ -22,7 +22,9 @@ FROM python:3.14-alpine@sha256:eb2c62658b8d51bff0acc408504b76521d02030de56a8a3c1
 # /data/uploads exists in the image and belongs to app, so the named volume mounted
 # there is initialised with that owner instead of root. The base image's pip is
 # unused at runtime (deps come from the venv) and only adds scan findings (#49).
-RUN addgroup -S app && adduser -S -G app -h /app -H app \
+# apk upgrade pulls Alpine security fixes the pinned base image doesn't have yet.
+RUN apk upgrade --no-cache \
+    && addgroup -S app && adduser -S -G app -h /app -H app \
     && mkdir -p /data/uploads && chown app:app /data/uploads \
     && python -m pip uninstall --yes --root-user-action=ignore pip
 WORKDIR /app
