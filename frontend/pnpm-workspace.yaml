@@ -4,6 +4,6 @@ allowBuilds:
   vnu-jar: false
 overrides:
   cookie@<0.7.0: ^0.7.0
-  minimatch@<11.0.1: ^11.0.1
+  minimatch@<11.0.8: ^11.0.8
   # typedoc 0.28 needs minimatch ^10 (matchOne); dev-only, globs come from typedoc.json.
   typedoc>minimatch: ^10.2.6
