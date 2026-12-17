@@ -15,7 +15,7 @@ from giftmanager.models import Attachment, AttachmentKind, Gift
 from giftmanager.services.ownership import get_owned, paginate
 
 
-def _owned_links(owner_id: uuid.UUID) -> Select[tuple[Attachment]]:
+def _owned_links(owner_id: uuid.UUID) -> Select[Attachment]:
     """Select links whose gift idea belongs to the given account; images are left out."""
     return (
         select(Attachment)

@@ -76,7 +76,7 @@ async def _counts() -> list[tuple[str, int, int, int]]:
                 .where(User.email.in_([email for email, _ in seed.ACCOUNTS]))
                 .order_by(User.email)
             )
-            return [tuple(row) for row in rows]
+            return [(email, people, gifts, giftings) for email, people, gifts, giftings in rows]
     finally:
         await get_engine().dispose()
 
@@ -112,7 +112,7 @@ async def _gifts() -> list[tuple[str, GiftCategory, str, str | None]]:
                 .join(User, User.id == Gift.owner_id)
                 .where(User.email.in_([email for email, _ in seed.ACCOUNTS]))
             )
-            return [tuple(row) for row in rows]
+            return [(email, category, title, text) for email, category, title, text in rows]
     finally:
         await get_engine().dispose()
 
@@ -128,7 +128,7 @@ async def _tasks() -> list[tuple[str, dt.date | None, dt.date | None]]:
                 .join(User, User.id == Gift.owner_id)
                 .where(User.email.in_([email for email, _ in seed.ACCOUNTS]))
             )
-            return [tuple(row) for row in rows]
+            return [(title, due_on, occasion_date) for title, due_on, occasion_date in rows]
     finally:
         await get_engine().dispose()
 

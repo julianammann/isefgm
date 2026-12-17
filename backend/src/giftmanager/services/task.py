@@ -17,7 +17,7 @@ from giftmanager.services.gifting import get_gifting
 from giftmanager.services.ownership import paginate
 
 
-def _owned_tasks(owner_id: uuid.UUID) -> Select[tuple[Task]]:
+def _owned_tasks(owner_id: uuid.UUID) -> Select[Task]:
     """Select tasks whose gifting's gift idea belongs to the given account."""
     return (
         select(Task)

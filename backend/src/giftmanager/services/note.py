@@ -14,7 +14,7 @@ from giftmanager.models import Gift, Note
 from giftmanager.services.ownership import get_owned, paginate
 
 
-def _owned_notes(owner_id: uuid.UUID) -> Select[tuple[Note]]:
+def _owned_notes(owner_id: uuid.UUID) -> Select[Note]:
     """Select notes whose gift idea belongs to the given account."""
     return select(Note).join(Gift, Gift.id == Note.gift_id).where(Gift.owner_id == owner_id)
 

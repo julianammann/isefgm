@@ -6,7 +6,7 @@ from functools import partial
 from typing import NamedTuple
 from uuid import UUID
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import NotNullable, Nullable, delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from giftmanager.core.config import get_settings
@@ -62,13 +62,13 @@ async def _giftings(
     rows = await session.execute(
         select(
             Gifting.id,
-            Gifting.occasion_id,
+            NotNullable(Gifting.occasion_id),  # filtered by IN below
             Gifting.occasion_date,
             Gifting.created_at,
             Gift.id,
             Gift.title,
             Gifting.status,
-            Person.id,
+            Nullable(Person.id),  # outer join; name is read only when the id is set
             Person.name,
         )
         .select_from(Gifting)
@@ -177,7 +177,9 @@ async def _account(session: AsyncSession, user: User, now: datetime) -> list[Pla
     occasions = await session.execute(
         owned(Occasion, user.id)
         .where(Occasion.date.is_not(None))
-        .with_only_columns(Occasion.id, Occasion.name, Occasion.date, Occasion.recurrence)
+        .with_only_columns(
+            Occasion.id, Occasion.name, NotNullable(Occasion.date), Occasion.recurrence
+        )
     )
     due_occasions: list[_Due] = []
     for occasion_id, name, start, recurrence in occasions:
@@ -188,7 +190,7 @@ async def _account(session: AsyncSession, user: User, now: datetime) -> list[Pla
     persons = await session.execute(
         owned(Person, user.id)
         .where(Person.birthday.is_not(None))
-        .with_only_columns(Person.id, Person.name, Person.birthday)
+        .with_only_columns(Person.id, Person.name, NotNullable(Person.birthday))
     )
     due_birthdays: list[_Due] = []
     for person_id, name, birthday in persons:

@@ -23,7 +23,7 @@ from giftmanager.models import (
 from giftmanager.services.ownership import get_all_owned, get_owned, paginate
 
 
-def _owned_giftings(owner_id: uuid.UUID) -> Select[tuple[Gifting]]:
+def _owned_giftings(owner_id: uuid.UUID) -> Select[Gifting]:
     """Select giftings whose gift idea belongs to the given account."""
     return select(Gifting).join(Gifting.gift).where(Gift.owner_id == owner_id)
 

@@ -3,7 +3,7 @@
 from datetime import date, datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import Nullable, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from giftmanager.core.config import get_settings
@@ -73,7 +73,7 @@ async def _entries(
     """
     rows = await session.execute(
         select(
-            Person.id,
+            Nullable(Person.id),  # outer join; name is read only when the id is set
             Person.name,
             Gift.id,
             Gift.title,

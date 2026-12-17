@@ -19,7 +19,7 @@ from giftmanager.services.ownership import owned, paginate
 MAX_IMAGES_PER_GIFT = 5
 
 
-def _owned_images(owner_id: uuid.UUID) -> Select[tuple[Attachment]]:
+def _owned_images(owner_id: uuid.UUID) -> Select[Attachment]:
     """Select images whose gift idea belongs to the given account; links are left out."""
     return (
         select(Attachment)

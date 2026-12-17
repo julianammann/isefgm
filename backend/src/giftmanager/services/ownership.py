@@ -26,7 +26,7 @@ class Owned(Protocol):
     owner_id: Mapped[uuid.UUID]
 
 
-def owned[T: Owned](model: type[T], owner_id: uuid.UUID) -> Select[tuple[T]]:
+def owned[T: Owned](model: type[T], owner_id: uuid.UUID) -> Select[T]:
     """Return a SELECT of the owner's rows of `model`; callers add ordering and paging."""
     return select(model).where(model.owner_id == owner_id)
 
@@ -65,7 +65,7 @@ async def get_all_owned[T: Owned](
 
 
 async def paginate[T](
-    session: AsyncSession, stmt: Select[tuple[T]], *, limit: int, offset: int
+    session: AsyncSession, stmt: Select[T], *, limit: int, offset: int
 ) -> tuple[list[T], int]:
     """Return one page of `stmt` and the total number of rows `stmt` matches."""
     total = await session.scalar(select(func.count()).select_from(stmt.order_by(None).subquery()))
