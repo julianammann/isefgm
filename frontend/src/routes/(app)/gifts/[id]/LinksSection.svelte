@@ -83,8 +83,10 @@
             href={n.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-2 inline-block text-sm break-all underline">{n.url}</a
+            class="mt-2 inline-block text-sm break-all underline"
           >
+            {n.url}
+          </a>
           <!-- eslint-enable svelte/no-navigation-without-resolve -->
         </li>
       {/each}

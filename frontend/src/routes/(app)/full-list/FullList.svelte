@@ -88,10 +88,9 @@
     {#if list.given.length}
       <table>
         <thead>
-          <tr
-            ><th>Geschenk</th><th>Für</th><th>Anlass</th><th>Anlasstermin</th><th>Verschenkt am</th
-            ></tr
-          >
+          <tr>
+            <th>Geschenk</th><th>Für</th><th>Anlass</th><th>Anlasstermin</th><th>Verschenkt am</th>
+          </tr>
         </thead>
         <tbody>
           {#each list.given as gifting (gifting.id)}

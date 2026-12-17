@@ -31,7 +31,7 @@ const props = {
 } as unknown as ComponentProps<typeof GiftingsSection>;
 
 async function openForm() {
-  render(GiftingsSection, props);
+  await render(GiftingsSection, props);
   await page.getByRole('button', { name: '+ Beschenkung' }).click();
   return {
     occasion: page.getByRole('combobox', { name: 'Anlass (optional)' }),

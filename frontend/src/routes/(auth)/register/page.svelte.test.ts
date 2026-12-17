@@ -11,12 +11,12 @@ const data = (registrationEnabled: boolean) => ({
 
 describe('/register', () => {
   it('shows the form while registration is open', async () => {
-    render(Page, { data: data(true), form: null, params: {} });
+    await render(Page, { data: data(true), form: null, params: {} });
     await expect.element(page.getByRole('button', { name: 'Konto anlegen' })).toBeInTheDocument();
   });
 
   it('says it is closed instead of showing the form', async () => {
-    render(Page, { data: data(false), form: null, params: {} });
+    await render(Page, { data: data(false), form: null, params: {} });
     await expect
       .element(page.getByText('Die Registrierung ist derzeit geschlossen.'))
       .toBeInTheDocument();

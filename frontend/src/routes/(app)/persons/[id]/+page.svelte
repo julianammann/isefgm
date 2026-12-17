@@ -280,9 +280,9 @@
                 <input type="hidden" name="id" value={link.id} />
                 <input type="hidden" name="active" value={String(!link.active)} />
                 <button type="submit" class="text-sm underline">
-                  {link.active ? 'Deaktivieren' : 'Aktivieren'}<span class="sr-only"
-                    >: Link für {names}</span
-                  >
+                  {link.active ? 'Deaktivieren' : 'Aktivieren'}<span class="sr-only">
+                    : Link für {names}
+                  </span>
                 </button>
               </form>
               <button

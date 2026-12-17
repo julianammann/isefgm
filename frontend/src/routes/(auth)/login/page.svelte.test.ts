@@ -11,12 +11,12 @@ const data = (registrationEnabled: boolean) => ({
 
 describe('/login', () => {
   it('links to the registration while it is open', async () => {
-    render(Page, { data: data(true), form: null, params: {} });
+    await render(Page, { data: data(true), form: null, params: {} });
     await expect.element(page.getByRole('link', { name: 'Registrieren' })).toBeInTheDocument();
   });
 
   it('hides the link while registration is closed', async () => {
-    render(Page, { data: data(false), form: null, params: {} });
+    await render(Page, { data: data(false), form: null, params: {} });
     await expect.element(page.getByRole('button', { name: 'Anmelden' })).toBeInTheDocument();
     await expect.element(page.getByRole('link', { name: 'Registrieren' })).not.toBeInTheDocument();
   });

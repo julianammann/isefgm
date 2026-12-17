@@ -69,9 +69,9 @@
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 id="images-heading" class="text-lg font-semibold">Bilder ({images.length}/{MAX_IMAGES})</h2>
     <div class="flex items-center gap-3">
-      {#if full}<span id="image-limit" class="text-sm text-gray-600"
-          >Höchstens {MAX_IMAGES} Bilder pro Idee.</span
-        >{/if}
+      {#if full}<span id="image-limit" class="text-sm text-gray-600">
+          Höchstens {MAX_IMAGES} Bilder pro Idee.
+        </span>{/if}
       <button
         type="button"
         class="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
