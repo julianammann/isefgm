@@ -14,7 +14,7 @@ dependencies = [
     "pydantic>=2.13.5",
     "pydantic-settings>=2.15.0",
     "pwdlib[argon2]>=0.2.1",
-    "sqlalchemy[asyncio]>=2.0",
+    "sqlalchemy[asyncio]>=2.1",
     "structlog>=26.1.0",
     "anyio>=4.15.1",
     "faker>=40.43.0",
@@ -24,7 +24,7 @@ dependencies = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.12.9,<0.13.0"]
+requires = ["uv_build>=0.13.16,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -82,7 +82,7 @@ known-third-party = ["alembic"]
 ban-relative-imports = "all"
 
 [tool.pyright]
-pythonVersion = "3.14"
+pythonVersion = "3.15"
 include = ["src", "tests", "alembic", "scripts"]
 exclude = ["alembic/versions"]
 typeCheckingMode = "strict"

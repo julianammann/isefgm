@@ -187,12 +187,13 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-sm wrap-anywhere">
               <span class="font-bold">{who || 'Noch keine Empfänger:innen'}</span>
-              {#if g.occasion}<span class="ml-2 text-gray-600"
-                  >{g.occasion.name} {formatDate(g.occasion_date)}</span
-                >{/if}
+              {#if g.occasion}<span class="ml-2 text-gray-600">
+                  {g.occasion.name}
+                  {formatDate(g.occasion_date)}
+                </span>{/if}
               {#if g.given_on}<span class="ml-2 text-gray-600">
-                  verschenkt am {formatDate(g.given_on)}</span
-                >{/if}
+                  verschenkt am {formatDate(g.given_on)}
+                </span>{/if}
             </span>
             <span class="ml-auto flex items-center gap-4">
               <button
@@ -247,8 +248,9 @@
                       <span aria-hidden="true">{TASK_STATUS[t.status].icon}</span>
                       {TASK_STATUS[t.status].label} – {t.title}
                     </span>
-                    {#if t.due_on}<span class="text-gray-600">fällig {formatDate(t.due_on)}</span
-                      >{/if}
+                    {#if t.due_on}<span class="text-gray-600">
+                        fällig {formatDate(t.due_on)}
+                      </span>{/if}
                     <span class="ml-auto flex items-center gap-4">
                       <button
                         type="button"

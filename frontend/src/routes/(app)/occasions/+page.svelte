@@ -46,13 +46,13 @@
   }
 </script>
 
-<svelte:head
-  ><title
+<svelte:head>
+  <title
     >{data.page > 1
       ? `Anlässe – Seite ${data.page} – Geschenke-Manager`
       : 'Anlässe – Geschenke-Manager'}</title
-  ></svelte:head
->
+  >
+</svelte:head>
 
 <main class="mx-auto max-w-4xl p-8">
   <h1 class="text-2xl font-bold">Anlässe</h1>
@@ -100,8 +100,10 @@
               <div class="flex items-center gap-2">
                 <a
                   href={resolve(`occasions${pageQuery(data.page, { edit: occasion.id })}`)}
-                  class="text-sm underline">Bearbeiten</a
+                  class="text-sm underline"
                 >
+                  Bearbeiten
+                </a>
                 <button
                   type="button"
                   class="text-sm text-red-800 underline"
@@ -282,9 +284,9 @@
             {isEdit ? 'Speichern' : 'Anlegen'}
           </button>
           {#if isEdit}
-            <a href={resolve(`occasions${pageQuery(data.page)}`)} class="text-sm underline"
-              >Abbrechen</a
-            >
+            <a href={resolve(`occasions${pageQuery(data.page)}`)} class="text-sm underline">
+              Abbrechen
+            </a>
           {:else}
             <button
               type="button"

@@ -51,8 +51,10 @@
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer external"
-                        class="underline">{link.label}</a
+                        class="underline"
                       >
+                        {link.label}
+                      </a>
                     </li>
                   {/each}
                 </ul>

@@ -197,7 +197,7 @@ async def test_a_failing_account_does_not_stop_the_others(
         anna = await add_person(session, user, "Anna", date(1990, 11, 20))
         await add_occasion(session, user, "Hochzeitstag", EVENT, people=[anna])
 
-    def fails_for_first[T: Owned](model: type[T], owner_id: UUID) -> Select[tuple[T]]:
+    def fails_for_first[T: Owned](model: type[T], owner_id: UUID) -> Select[T]:
         query = owned(model, owner_id)
         # Fails in the birthday part, after the account's occasion reminder was built;
         # 1/0 aborts the transaction like a real query error.

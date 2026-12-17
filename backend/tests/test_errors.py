@@ -18,8 +18,10 @@ async def test_unhandled_error_uses_problem_details() -> None:
     app.dependency_overrides[get_session] = _broken
     transport = ASGITransport(app=app, raise_app_exceptions=False)
     try:
-        async with AsyncClient(transport=transport, base_url="http://test") as client:
-            r = await client.get("/api/v1/auth/me", cookies={"__Host-session": "anything"})
+        async with AsyncClient(
+            transport=transport, base_url="http://test", cookies={"__Host-session": "anything"}
+        ) as client:
+            r = await client.get("/api/v1/auth/me")
     finally:
         app.dependency_overrides.clear()
 

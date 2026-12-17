@@ -29,7 +29,7 @@ const failedCreate = {
 
 describe('/persons', () => {
   it('opens an empty form again after a failed create', async () => {
-    render(Page, { data, form: failedCreate, params: {} });
+    await render(Page, { data, form: failedCreate, params: {} });
     await page.getByRole('button', { name: 'Person hinzufügen' }).click();
     await expect.element(page.getByRole('dialog')).toBeVisible();
     await expect.element(page.getByLabelText('Name')).toHaveValue('');
@@ -39,7 +39,7 @@ describe('/persons', () => {
   });
 
   it('keeps the open dialog with its errors after a failed submit', async () => {
-    const screen = render(Page, { data, form: null, params: {} });
+    const screen = await render(Page, { data, form: null, params: {} });
     await page.getByRole('button', { name: 'Person hinzufügen' }).click();
     await screen.rerender({ data, form: failedCreate, params: {} });
     await expect.element(page.getByRole('dialog')).toBeVisible();

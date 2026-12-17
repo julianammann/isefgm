@@ -884,6 +884,7 @@ export interface components {
         Body_createImage: {
             /**
              * File
+             * Format: binary
              * @description JPEG, PNG or WebP, up to 5 MB.
              */
             file: string;

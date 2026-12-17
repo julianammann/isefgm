@@ -7,7 +7,7 @@ x-dev-backend-env: &dev-backend-env
 x-backend-build: &backend-build
   context: ./backend
   args:
-    UV_VERSION: ${UV_VERSION:-0.12.9}
+    UV_VERSION: ${UV_VERSION:-0.13.16}
 
 services:
   db:
@@ -31,7 +31,7 @@ services:
 
   # Local test inbox: SMTP on 1025, web UI on http://localhost:8025.
   mailpit:
-    image: docker.io/axllent/mailpit:v1.32.0@sha256:0790692be935ea4420d085694f7985b1f692ca6a8771ab0e0bd8ba75ac180498
+    image: docker.io/axllent/mailpit:v1.35.0@sha256:e8e223dffcee725fc0e54371980e4c640a8994bcc38426a381f71988ef0749ec
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

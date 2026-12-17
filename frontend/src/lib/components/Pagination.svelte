@@ -27,8 +27,9 @@
         aria-label="Seite {p}"
         aria-current={p === page ? 'page' : undefined}
         class="rounded px-3 py-1 underline aria-[current=page]:font-bold aria-[current=page]:no-underline"
-        >{p}</a
       >
+        {p}
+      </a>
     {/each}
     {#if page < last}
       <a href={href(page + 1)} class="rounded px-3 py-1 underline">Weiter</a>

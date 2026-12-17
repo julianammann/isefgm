@@ -87,13 +87,13 @@
   });
 </script>
 
-<svelte:head
-  ><title
+<svelte:head>
+  <title
     >{data.page > 1
       ? `Personen – Seite ${data.page} – Geschenke-Manager`
       : 'Personen – Geschenke-Manager'}</title
-  ></svelte:head
->
+  >
+</svelte:head>
 
 <!-- Room at the bottom, so the toast never hides the end of the page. -->
 <main class="mx-auto max-w-4xl p-8 {data.success ? 'pb-24' : ''}">
@@ -126,9 +126,9 @@
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 class="text-lg font-semibold">
-                  <a href={resolve(`persons/${person.id}`)} class="font-bold underline"
-                    >{person.name}</a
-                  >
+                  <a href={resolve(`persons/${person.id}`)} class="font-bold underline">
+                    {person.name}
+                  </a>
                 </h3>
                 {#if person.birthday || person.relationship}
                   <p class="mt-1 text-sm text-gray-600">
@@ -151,7 +151,8 @@
                 <a
                   href={resolve(`persons${pageQuery(data.page, { edit: person.id })}`)}
                   class="text-sm underline"
-                  >Bearbeiten<span class="sr-only">: {person.name}</span>
+                >
+                  Bearbeiten<span class="sr-only">: {person.name}</span>
                 </a>
                 <button
                   type="button"

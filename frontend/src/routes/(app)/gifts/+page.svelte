@@ -56,13 +56,13 @@
   }
 </script>
 
-<svelte:head
-  ><title
+<svelte:head>
+  <title
     >{data.page > 1
       ? `Geschenkideen – Seite ${data.page} – Geschenke-Manager`
       : 'Geschenkideen – Geschenke-Manager'}</title
-  ></svelte:head
->
+  >
+</svelte:head>
 
 <main class="mx-auto max-w-4xl p-8">
   <h1 class="text-2xl font-bold">Geschenkideen</h1>

@@ -8,13 +8,13 @@
   let { data, form }: PageProps = $props();
 </script>
 
-<svelte:head
-  ><title
+<svelte:head>
+  <title
     >{data.page > 1
       ? `Ideen – Seite ${data.page} – Geschenke-Manager`
       : 'Ideen – Geschenke-Manager'}</title
-  ></svelte:head
->
+  >
+</svelte:head>
 
 <main class="mx-auto max-w-4xl p-8">
   <h1 class="text-2xl font-bold">Ideen</h1>
@@ -33,9 +33,9 @@
           <span>{title}</span>
           <form method="POST" action={actionUrl('adopt', data.page)} use:enhance>
             <input type="hidden" name="title" value={title} />
-            <button type="submit" class="text-sm underline"
-              >Übernehmen<span class="sr-only">: {title}</span></button
-            >
+            <button type="submit" class="text-sm underline">
+              Übernehmen<span class="sr-only">: {title}</span>
+            </button>
           </form>
         </li>
       {/each}
