@@ -34,7 +34,7 @@
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.0",
     "openapi-typescript": "^7.13.0",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
@@ -44,12 +44,12 @@
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
     "typedoc-vitepress-theme": "^1.1.4",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
     "vitest-browser-svelte": "^3.1.0",
-    "vnu-jar": "^26.12.12"
+    "vnu-jar": "^26.12.17"
   },
   "imports": {
     "#lib": "./src/lib/index.js",
